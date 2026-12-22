@@ -1,9 +1,0 @@
-{
-  "apiKey": "your_api_key_here",
-  "domainName": "your_domain_name_here",
-  "ipv4": true,
-  "ipv6": true,
-  "zoneId": "",
-  "ipv4RecordId": "",
-  "ipv6RecordId": ""
-}

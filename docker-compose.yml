@@ -1,0 +1,19 @@
+services:
+  dyndns:
+    # The image built by GitHub. "docker compose up --build" builds it locally instead.
+    image: ghcr.io/yozouchan/dyndns_update:latest
+    build: .
+    container_name: dyndns-update
+    restart: unless-stopped
+    # Needed for IPv6: Docker's default bridge network has no IPv6 access
+    network_mode: host
+    # Settings, see .env.example
+    env_file: .env
+    environment:
+      # Allows "DRY_RUN=true docker compose up" without editing .env
+      DRY_RUN: ${DRY_RUN:-false}
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "3"
